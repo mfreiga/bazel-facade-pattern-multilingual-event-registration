@@ -1,0 +1,15 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+#to use the other method for deps
+load("@pip_deps_server//:requirements.bzl", "requirement")
+
+
+# TODO: Add a py_binary target with the name 'token_generator_microservice'
+py_binary(
+	name = "token_generator_microservice",
+	srcs = ["src/token_generator_microservice.py"],
+	deps = [requirement("flask")],
+	main = "src/token_generator_microservice.py"
+
+)
+# bazel build //server-side/TokenGeneratorMicroservice:token_generator_microservice

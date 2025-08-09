@@ -1,0 +1,12 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+# TODO: Add a py_binary target with the name 'event_microservice'
+load("@pip_deps_server//:requirements.bzl", "requirement")
+
+py_binary(
+	name = "event_microservice",
+	srcs = ["src/event_microservice.py"],
+	deps = [requirement("flask")],
+	main = "src/event_microservice.py"
+
+)

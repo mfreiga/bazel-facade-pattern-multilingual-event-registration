@@ -1,0 +1,46 @@
+#adding a shared library for employee instead of repeating
+java_library(
+    name = "share",
+    srcs = ["src/eist/Employee.java","src/eist/Event.java"],
+)
+# TODO: Add a java_binary target with the name 'client' to run the application
+java_binary(
+	name = "client",
+	srcs = ["src/eist/Main.java",],
+	deps = [":event-facade", ":share" ],
+	main_class = "src.eist.Main",
+
+)
+
+
+# TODO: Add a java_library target with the name 'event-facade'
+java_library(
+	name = "event-facade",
+	#removed employee
+    srcs = ["src/eist/EventFacade.java",  ],
+    deps = [":event-client" , ":token-generator-client", ":share" ],
+)
+
+
+# TODO: Add a java_library target with the name 'event-client'
+java_library(
+	name = "event-client",
+	srcs = ["src/eist/EventClient.java",],
+    deps = ["@maven//:org_springframework_boot_spring_boot_starter_web",
+              "@maven//:org_springframework_boot_spring_boot_starter_webflux",
+              "@maven//:org_springframework_spring_web",
+     ":share" ],
+
+)
+
+
+# TODO: Add a java_library target with the name 'token-generator-client'
+java_library(
+	name = "token-generator-client",
+	srcs = ["src/eist/TokenGeneratorClient.java",],
+	deps = ["@maven//:org_springframework_boot_spring_boot_starter_web",
+             "@maven//:org_springframework_boot_spring_boot_starter_webflux",
+             "@maven//:org_springframework_spring_web",
+	":share" ],
+)
+#"src/eist/Employee.java" , "src/eist/Event.java"
